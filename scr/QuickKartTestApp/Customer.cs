@@ -7,8 +7,7 @@ public class Customer
     public string CustomerEmail { get; set; }
     public long CustomerMobile { get; set; }
     public string ContactAddress { get; set; }
-
-    public List<string> DeliveryAddresses { get; set; }
+    public List<string>? DeliveryAddresses { get; set; }
 
     public Customer(int customerId, string customerName, string customerEmail, long customerMobile, string contactAddress)
     {
@@ -17,12 +16,12 @@ public class Customer
         CustomerEmail = customerEmail;
         CustomerMobile = customerMobile;
         ContactAddress = contactAddress;
-        DeliveryAddresses = new List<string>();
     }
 
-    public string AddDeliveryAddress(string address)
+    public decimal GetDiscountPercentage()
     {
-        DeliveryAddresses.Add(address);
-        return "Delivery Address Added Successfully";
+        return 0.10m;
     }
+
+    
 }
